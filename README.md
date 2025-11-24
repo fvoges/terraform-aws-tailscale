@@ -110,6 +110,44 @@ flowchart RL
 - Tailscale admin account with API key
 - AWS CLI v2 (for testing and verification)
 
+### Required Tailscale ACLs
+
+The code assumes that you have a clean Tailnet setup with default ACLs
+
+The code uses tags for the Tailscale nodes it manages. Since these are managed via de ACLs configuration in the Tailscale Admin Console, you will have to add them before running Terraform.
+
+The expected tags are:
+
+- `demo` - If using OAuth, this tags needs to be owned by `tag:provisioner`
+- `ssh-server` - If using OAuth, this tags needs to be owned by `tag:provisioner`
+- `subnet-router` - If using OAuth, this tags needs to be owned by `tag:provisioner`
+- `provisioner` - Only required if using OAuth
+
+#### Setting up the tags
+
+To edit the tags, go to the  the [Visual ACLs Editor](https://login.tailscale.com/admin/acls/visual/tags) in the Admin UI, and add the tags one by one.
+
+They should look like this when you're done:
+
+![Tailscale ACLs visual editor showing the tags configured](images/acls.png)
+
+You can also use the [JSON ACLs editor](https://login.tailscale.com/admin/acls/file) and paste the JSON below in an appropriate place in the existing JSON (there should a `tagOwners` section be commented out somewhere in the file):
+
+```json
+"tagOwners": {
+  "tag:demo":          ["tag:provisioner"],
+  "tag:ssh-server":    ["tag:provisioner"],
+  "tag:subnet-router": ["tag:provisioner"],
+  "tag:provisioner":   [],
+},
+```
+
+Screenshot of the JSON editor showing the tags:
+
+![Tailscale ACLs JSON editor showing the tags in the JSON file](images/json_editor.png)
+
+If you're in doubt, the Visual Editor is probably easier.
+
 ## Quick start
 
 These instructions assume that you're using API Keys to authenticate to Tailscale. Using OAuth is possible, but requires extra setup.
