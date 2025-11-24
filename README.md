@@ -114,7 +114,7 @@ flowchart RL
 
 These instructions assume that you're using API Keys to authenticate to Tailscale. Using OAuth is possible, but requires extra setup.
 
-After running the code, you will have to accept the sub-net routing in the Tailscale Admin console following the instructions from the [oficial documentation](https://tailscale.com/kb/1019/subnets#enable-subnet-routes-from-the-admin-console). Optionally, you can setup auto-approve using ACLs (see "Tailscale ACL Configuration" below).
+After running the code, you will have to accept the sub-net routing in the Tailscale Admin console following the instructions from the [official documentation](https://tailscale.com/kb/1019/subnets#enable-subnet-routes-from-the-admin-console). Optionally, you can setup auto-approve using ACLs (see "Tailscale ACL Configuration" below).
 
 After creating the infrastructure with Terraform, You should see some instructions in the outputs. The instructions will show the names and the IP address of the instance that it's not in the Tailnet.
 
