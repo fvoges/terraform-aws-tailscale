@@ -78,11 +78,10 @@ module "ssh_server" {
   tags = var.common_tags
 }
 
-# Demo target module instantiation (optional - for subnet router demonstration)
+# Demo target module instantiation - for subnet router demonstration
 # This instance has NO Tailscale and is only accessible via the subnet router
 module "demo_target" {
   source = "./modules/demo-target"
-  count  = var.deploy_demo_target ? 1 : 0
 
   name              = "demo-target"
   subnet_id         = local.subnet_id

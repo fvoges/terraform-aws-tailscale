@@ -41,12 +41,6 @@ variable "common_tags" {
   }
 }
 
-variable "deploy_demo_target" {
-  description = "Deploy a demo target instance to demonstrate subnet router connectivity (no Tailscale installed)"
-  type        = bool
-  default     = true
-}
-
 variable "instance_type" {
   description = "EC2 instance type (ARM-based recommended for cost optimization)"
   type        = string
