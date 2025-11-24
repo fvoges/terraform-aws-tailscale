@@ -1,0 +1,25 @@
+# Terraform Variables Example
+# Copy this file: cp terraform.tfvars.example terraform.tfvars
+# Then edit with your values
+
+# Provider Configuration (OPTIONAL - defaults to environment variables)
+# Uncomment and set these if NOT using environment variables:
+# tailscale_api_key = "tskey-api-xxxxx"        # or use TAILSCALE_API_KEY env var
+# tailscale_tailnet = "yourorg.tailscale.net"  # or use TAILSCALE_TAILNET env var
+# aws_region        = "us-west-2"              # or use AWS_REGION env var
+
+# Instance Configuration (optional - these have sensible defaults)
+# instance_type      = "t4g.nano"
+# use_spot_instances = true
+
+# Demo Target (optional - deploy to demonstrate subnet router connectivity)
+# Set to true to deploy an instance WITHOUT Tailscale that proves
+# the subnet router works by being only accessible via the advertised routes
+# deploy_demo_target = true
+
+# Tags (optional - defaults provided)
+# common_tags = {
+#   Project     = "tailscale-demo"
+#   ManagedBy   = "terraform"
+#   Environment = "demo"
+# }

@@ -1,0 +1,17 @@
+# Tailscale Configuration
+# Get API key from: https://login.tailscale.com/admin/settings/keys
+export TAILSCALE_API_KEY="tskey-api-xxxxx"
+
+# AWS Configuration (optional - can use ~/.aws/credentials and ~/.aws/config instead)
+# export AWS_ACCESS_KEY_ID="your-access-key"
+# export AWS_SECRET_ACCESS_KEY="your-secret-key"
+export AWS_REGION="eu-west-2"
+
+# Instructions:
+# 1. Copy this file: cp .envrc.example .envrc
+# 2. Edit .envrc with your actual values
+# 3. If using direnv, run: direnv allow
+# 4. Otherwise, source manually: source .envrc
+#
+# Note: All provider configuration can be provided via environment variables.
+# You don't need to create terraform.tfvars if using environment variables.
